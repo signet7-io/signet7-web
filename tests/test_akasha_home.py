@@ -38,4 +38,5 @@ class AkashaHomeTests(unittest.TestCase):
 
     def test_footer_rights_line(self) -> None:
         self.assertIn("© 2026 Signet7", self.home)
-        self.assertIn("All wrongs revenged", self.home)
+        self.assertIn("All rights reserved.", self.home)
+        self.assertNotIn("All wrongs revenged", self.home)
