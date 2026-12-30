@@ -778,6 +778,51 @@ h3 { margin: 0 0 8px; font-size: 18px; }
 @media (max-width: 720px) {
   .header-register { display: none; }
   .header-cta { margin-left: 8px; padding: 0 12px; }
+  .data-table.data-table-stack {
+    overflow: visible;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .data-table.data-table-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .data-table.data-table-stack tbody tr {
+    display: block;
+    margin-bottom: 14px;
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(18, 20, 29, 0.06);
+    overflow: hidden;
+  }
+  .data-table.data-table-stack td {
+    display: block;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .data-table.data-table-stack td:last-child {
+    border-bottom: 0;
+  }
+  .data-table.data-table-stack td::before {
+    content: attr(data-label);
+    display: block;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.72;
+    margin-bottom: 6px;
+  }
 }
 @media (max-width: 900px) {
   :root { --nav-type: 15px; }

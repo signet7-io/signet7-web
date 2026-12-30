@@ -40,11 +40,27 @@ class CountyPublicSectorTests(unittest.TestCase):
         self.assertIn("not legal advice", self.public.lower())
         self.assertIn('href="providers"', self.public)
         self.assertIn('href="accessibility"', self.public)
+        self.assertIn("data-table-stack", self.public)
+        self.assertNotIn("What Signet7 publishes today", self.public)
+        self.assertNotIn("repeats facts already", self.public.lower())
+        self.assertNotIn("samuel.sanderson@", self.public)
+        self.assertNotIn("/api/v1/privacy", self.public)
         accessibility = self.pages.get("accessibility.html") or (
             ROOT / "accessibility.html"
         ).read_text(encoding="utf-8")
         self.assertIn("WCAG 2.1 level AA", accessibility)
         self.assertIn("No VPAT is published yet", accessibility)
+        self.assertIn("Accessibility on signet7.io", accessibility)
+        self.assertIn("customerservice@signet7.io", accessibility)
+        self.assertNotIn("samuel.sanderson@", accessibility)
+        self.assertNotIn("unit tests", accessibility.lower())
+        self.assertNotIn("brochure pages", accessibility.lower())
+        self.assertNotIn("This page states only", accessibility)
+
+    def test_public_sector_tables_stack_on_phones(self) -> None:
+        css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
+        self.assertIn(".data-table.data-table-stack", css)
+        self.assertIn("attr(data-label)", css)
 
     def test_inner_nav_includes_public_sector(self) -> None:
         product = self.pages["product.html"]
