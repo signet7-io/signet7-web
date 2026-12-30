@@ -230,9 +230,10 @@ class SiteCrawlHardeningTests(unittest.TestCase):
         self.assertNotIn('id="plain-words"', home)
         self.assertIn("it is not a verdict", faq)
 
-    def test_programs_plate_is_marked_a_draft_and_carries_no_amount(self) -> None:
+    def test_programs_page_carries_no_published_amount(self) -> None:
         programs = (ROOT / "programs.html").read_text(encoding="utf-8")
-        self.assertIn("Amounts are not set, so the plate does not carry one.", programs)
+        self.assertNotIn("blueprint-plate", programs)
+        self.assertIn("Why there is no price on this page.", programs)
         self.assertNotIn("1,200", programs)
         self.assertNotIn("$600", programs)
 

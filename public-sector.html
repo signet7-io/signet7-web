@@ -19,7 +19,7 @@
  <meta property="og:image" content="https://signet7.io/assets/og-image.png?v=20260920d">
  <link rel="canonical" href="https://signet7.io/public-sector">
  <link rel="icon" type="image/png" href="assets/favicon.png">
- <link rel="stylesheet" href="assets/site.css?v=20261010header">
+ <link rel="stylesheet" href="assets/site.css?v=20261230b">
  <meta name="twitter:card" content="summary_large_image">
  <meta name="twitter:title" content="Government and public agencies | Signet7">
  <meta name="twitter:description" content="Signet7 lets the person approving a payment confirm that an email has not been altered and that the sender is on record. Free to check, no account, and no change to your mail system.">
@@ -35,6 +35,7 @@
  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">Menu</button>
   <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
  <a href="/docs">Docs</a>
+ <a href="/public-sector">Public sector</a>
  <div class="drop">
  <button type="button" class="drop-btn" aria-expanded="false">About</button>
  <div class="drop-menu">
@@ -111,17 +112,17 @@
  <div class="container">
  <p class="eyebrow">For your IT and security reviewer</p>
  <h2>The questions a public agency always asks</h2>
- <table class="data-table" tabindex="0" aria-label="Security review answers">
+ <table class="data-table data-table-stack" tabindex="0" aria-label="Security review answers">
  <thead><tr><th>Question</th><th>Answer today</th></tr></thead>
  <tbody>
- <tr><td>Do you keep a copy of our email?</td><td>Not on the free check. The uploaded email is fingerprinted in memory and the upload is deleted after the check.</td></tr>
- <tr><td>Do you need access to our mailboxes?</td><td>Only if you choose to run the desktop app. It reads incoming email on the specific addresses you name, on one office computer you control.</td></tr>
- <tr><td>Does this change our mail routing or DNS?</td><td>No mail routing changes are required to check email. Signing your outgoing email is optional and stays inside your own mail application.</td></tr>
- <tr><td>Do you hold SOC 2, ISO 27001, FedRAMP, or StateRAMP?</td><td>No. None today, and we will not imply otherwise. See <a href="status">Status</a>.</td></tr>
- <tr><td>Is the software code-signed?</td><td>Not yet. The desktop app is an early access and your endpoint protection will warn on it.</td></tr>
- <tr><td>Is it Section 508 and WCAG accessible?</td><td>This site targets WCAG 2.1 level AA. No VPAT is published yet. Ask us for the current position in writing.</td></tr>
- <tr><td>Who are your subprocessors?</td><td>Listed on <a href="providers">Data providers</a>, with what each one does.</td></tr>
- <tr><td>How do we get our data deleted?</td><td>Email a deletion request. The process is written on the <a href="trust-center">Trust Center</a>.</td></tr>
+ <tr><td data-label="Question">Do you keep a copy of our email?</td><td data-label="Answer today">Not on the free check. The uploaded email is fingerprinted in memory and the upload is deleted after the check.</td></tr>
+ <tr><td data-label="Question">Do you need access to our mailboxes?</td><td data-label="Answer today">Only if you choose to run the desktop app. It reads incoming email on the specific addresses you name, on one office computer you control.</td></tr>
+ <tr><td data-label="Question">Does this change our mail routing or DNS?</td><td data-label="Answer today">No mail routing changes are required to check email. Signing your outgoing email is optional and stays inside your own mail application.</td></tr>
+ <tr><td data-label="Question">Do you hold SOC 2, ISO 27001, FedRAMP, or StateRAMP?</td><td data-label="Answer today">No. None today, and we will not imply otherwise. See <a href="status">Status</a>.</td></tr>
+ <tr><td data-label="Question">Is the software code-signed?</td><td data-label="Answer today">Not yet. The desktop app is in early access and your endpoint protection will warn on it.</td></tr>
+ <tr><td data-label="Question">Is it Section 508 and WCAG accessible?</td><td data-label="Answer today">This site targets WCAG 2.1 level AA. No VPAT is published yet. See the <a href="accessibility">Accessibility</a> page and ask for the current position in writing.</td></tr>
+ <tr><td data-label="Question">Who are your subprocessors?</td><td data-label="Answer today">Listed on <a href="providers">Data providers</a>, with what each one does.</td></tr>
+ <tr><td data-label="Question">How do we get our data deleted?</td><td data-label="Answer today">Email a deletion request. The process is written on the <a href="trust-center">Trust Center</a>.</td></tr>
  </tbody>
  </table>
  <p class="section-intro">The full write-up your reviewer will want is the <a href="trust-center">Trust Center</a>. What a result does and does not mean is on <a href="trust-center#result">Reading a result</a>.</p>
@@ -140,13 +141,31 @@
  </div>
  </section>
 
+ <section class="section section-line" id="records">
+ <div class="container">
+ <p class="eyebrow">Public records and data handling</p>
+ <h2>Email, check results, and retention</h2>
+ <p class="section-intro">A short summary for county staff. This is not legal advice about your open-records or retention rules. Your records officer and counsel decide what your agency must keep and release.</p>
+ <table class="data-table data-table-stack" tabindex="0" aria-label="Data handling for agencies">
+ <thead><tr><th>Topic</th><th>Summary</th></tr></thead>
+ <tbody>
+ <tr><td data-label="Topic">Email uploaded to the free check</td><td data-label="Summary">On the default path, Signet7 fingerprints the email in memory and deletes the upload after the check. Signet7 does not keep a readable copy of the email by default. More detail is in the <a href="trust-center">Trust Center</a>.</td></tr>
+ <tr><td data-label="Topic">Signed check result</td><td data-label="Summary">The person who ran the check keeps the signed result file. Signet7 does not store sealed emails by default.</td></tr>
+ <tr><td data-label="Topic">Deletion</td><td data-label="Summary">Use the privacy contact and steps in <a href="privacy">Privacy</a> and <a href="trust-center#keep">Retention</a> in the Trust Center. A deletion request suppresses identified personal data and purges transient uploads. It does not silently rewrite historical hash rows.</td></tr>
+ <tr><td data-label="Topic">Export or access</td><td data-label="Summary">You may request access, correction, deletion, export, or restriction through the privacy contact on <a href="privacy">Privacy</a>.</td></tr>
+ <tr><td data-label="Topic">Subprocessors</td><td data-label="Summary">Listed on <a href="providers">Data providers</a>, with what each party does today.</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </section>
+
  <section class="section" id="buying">
  <div class="container">
  <p class="eyebrow">How to buy</p>
  <h2>Start free, then put it in writing</h2>
  <div class="grid-3">
  <article class="card"><h3>Start now, at no cost</h3><p>Checking email is free and needs no purchase order, no account, and no approval. Ask one approver to try it on the next payment-change email that arrives.</p></article>
- <article class="card hot"><h3>Run a bounded evaluation</h3><p>A fixed-length evaluation on one workflow, with named people, agreed measures, and a defined stopping point. The boundaries are written on the <a href="pilot">evaluation page</a>.</p></article>
+ <article class="card hot"><h3>County evaluation offer</h3><p>A bounded evaluation on one workflow — for example vendor bank-detail changes — with a small named group of staff on your side and ours, agreed start and end dates, and measures you care about. Staff can check incoming email at no cost. Signet7 desktop can cover the few work emails that send payment changes, if you choose. There is no automatic conversion to a paid plan.</p><p>Write to <a href="mailto:sales@signet7.io">sales@signet7.io</a> with the workflow, named participants, and preferred dates.</p></article>
  <article class="card"><h3>Get it on paper</h3><p>Pricing is not published yet, so we will not quote a number on a web page. Write to <a href="mailto:sales@signet7.io">sales@signet7.io</a> and we will put terms and figures in writing for your agency.</p></article>
  </div>
  <p class="section-intro">Terms of service and the privacy policy are still marked draft until counsel signs them, which matters if your agency contracts against published terms. That, and everything else not finished, is listed on <a href="status">Status</a>.</p>
@@ -159,8 +178,8 @@
  </main>
  <footer class="site-footer">
  <div class="container footer-grid">
- <div><strong>Signet7</strong><p>Signet7 proves an important email has not been altered before anyone acts on it.</p><p>© 2026 Signet7 All rights reserved, All wrongs revenged.</p></div>
- <div><a href="privacy">Privacy</a><a href="/#/security">Trust &amp; security</a><a href="ai">AI use</a><a href="providers">Data providers</a><a href="drawings">Drawings</a><a href="cancel">Cancel</a><a href="safety">Safety</a><a href="terms">Terms</a><a href="disclaimer">Disclaimer</a><a href="contact">Contact</a><a href="feedback">Feedback</a></div>
+ <div><strong>Signet7</strong><p>Signet7 proves an important email has not been altered before anyone acts on it.</p><p>© 2026 Signet7. All rights reserved.</p></div>
+ <div><a href="privacy">Privacy</a><a href="accessibility">Accessibility</a><a href="/#/security">Trust &amp; security</a><a href="ai">AI use</a><a href="providers">Data providers</a><a href="drawings">Drawings</a><a href="cancel">Cancel</a><a href="safety">Safety</a><a href="terms">Terms</a><a href="disclaimer">Disclaimer</a><a href="contact">Contact</a><a href="feedback">Feedback</a></div>
  <div><p>Email check and company accounts are available.</p></div>
  </div>
  </footer>
